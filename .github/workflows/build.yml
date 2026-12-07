@@ -102,6 +102,13 @@ jobs:
         name: ubuntu_${{ matrix.container }}_${{ matrix.arch }}
         path: libdigidocpp-pkg
         repo: open-eid/libdigidocpp
+    - name: Cache APT packages
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: /var/cache/apt/archives
+        key: ${{ runner.os }}-apt-${{ matrix.container }}-${{ matrix.arch }}-v1
+        restore-keys: |
+          ${{ runner.os }}-apt-${{ matrix.container }}-${{ matrix.arch }}-
     - name: Install dependencies
       run: |
         for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
